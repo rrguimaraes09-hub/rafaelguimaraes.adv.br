@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<title>Área do cliente | Rafael Guimarães Advocacia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Área do cliente: dados do caso e envio de documentos.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="larga topo-linha">
+    <div>
+      <p class="marca"><a href="./"><img src="img/monograma-rg-claro.png" width="176" height="151" alt=""><span class="marca-nome">Rafael Guimarães <span>Advocacia</span></span></a></p>
+      <p class="oab">Rafael Rocha Guimarães · OAB/SC 61.237 · OAB/SP 557.762 · OAB/RS 144.476A</p>
+    </div>
+    <nav aria-label="Páginas">
+      <a href="formulario.html">Enviar meu caso</a>
+      <a href="area.html">Área do cliente</a>
+    </nav>
+  </div>
+</header>
+
+<main class="largura">
+
+  <h1 id="t-area">Área do cliente</h1>
+  <p id="carregando" role="status">Carregando.</p>
+  <p id="erro-geral" class="aviso-erro" role="alert" hidden></p>
+
+  <form id="entrar" hidden novalidate>
+    <fieldset>
+      <legend>Abrir o meu caso</legend>
+      <div class="campo">
+        <label for="campo-link">Cole aqui o link que você recebeu ao enviar o caso</label>
+        <input type="text" id="campo-link" autocomplete="off">
+        <p class="ajuda">O link é só seu e dá acesso ao seu caso. Se você ainda não enviou o caso, <a href="formulario.html">comece pelo formulário</a>.</p>
+      </div>
+      <p class="aviso-erro" id="erro-entrar" role="alert" hidden></p>
+    </fieldset>
+    <button type="submit">Abrir</button>
+  </form>
+
+  <div id="area" hidden>
+    <section class="resultado" id="situacao" aria-live="polite" tabindex="-1">
+      <h2 id="s-nome"></h2>
+      <p id="s-sub"></p>
+      <p id="s-mensagem" class="pre"></p>
+    </section>
+
+    <section aria-labelledby="t-docs">
+      <h2 id="t-docs">Documentos</h2>
+      <ul id="lista-docs" class="lista-docs"></ul>
+      <form id="form-doc" novalidate>
+        <fieldset>
+          <legend>Enviar um documento</legend>
+          <div class="campo"><label for="doc-tipo">Que documento é este?</label><select id="doc-tipo"></select></div>
+          <div class="campo"><label for="doc-arquivo">Arquivo (PDF, JPG ou PNG, até 15 MB)</label><input type="file" id="doc-arquivo" accept="application/pdf,image/jpeg,image/png"></div>
+          <div class="campo"><label for="doc-data">Data do documento, se houver</label><input type="date" id="doc-data"></div>
+          <div class="campo"><label for="doc-descricao">Descrição curta (por exemplo: fatura de agosto de 2026)</label><input type="text" id="doc-descricao" maxlength="200"></div>
+          <p class="aviso-erro" id="erro-doc" role="alert" hidden></p>
+        </fieldset>
+        <button type="submit">Enviar documento</button>
+      </form>
+    </section>
+
+    <form id="form-dados" novalidate>
+      <h2>Seus dados</h2>
+      <fieldset>
+        <legend>Identificação</legend>
+        <div class="campo"><label for="f-cpf">CPF</label><input type="text" id="f-cpf" data-campo="cliente.cpf" inputmode="numeric" maxlength="14" autocomplete="off"></div>
+        <div class="campo"><label for="f-genero">Como a petição deve se referir a você</label><select id="f-genero" data-campo="cliente.genero"><option value="">Selecione</option><option value="f">A autora</option><option value="m">O autor</option></select></div>
+        <div class="campo"><label for="f-nac">Nacionalidade</label><input type="text" id="f-nac" data-campo="cliente.nacionalidade" maxlength="40"></div>
+        <div class="campo"><label for="f-ec">Estado civil</label><input type="text" id="f-ec" data-campo="cliente.estado_civil" maxlength="40"></div>
+        <div class="campo"><label for="f-prof">Profissão</label><input type="text" id="f-prof" data-campo="cliente.profissao" maxlength="60"></div>
+        <div class="campo"><label for="f-rg">RG (opcional)</label><input type="text" id="f-rg" data-campo="cliente.rg" maxlength="30"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Endereço</legend>
+        <div class="campo"><label for="f-log">Rua ou avenida</label><input type="text" id="f-log" data-campo="cliente.endereco.logradouro" maxlength="120" autocomplete="address-line1"></div>
+        <div class="campo"><label for="f-num">Número</label><input type="text" id="f-num" data-campo="cliente.endereco.numero" maxlength="15"></div>
+        <div class="campo"><label for="f-comp">Complemento (opcional)</label><input type="text" id="f-comp" data-campo="cliente.endereco.complemento" maxlength="60"></div>
+        <div class="campo"><label for="f-bairro">Bairro</label><input type="text" id="f-bairro" data-campo="cliente.endereco.bairro" maxlength="80"></div>
+        <div class="campo"><label for="f-cidade">Cidade</label><input type="text" id="f-cidade" data-campo="cliente.endereco.cidade" maxlength="80"></div>
+        <div class="campo"><label for="f-cep">CEP</label><input type="text" id="f-cep" data-campo="cliente.endereco.cep" maxlength="10" inputmode="numeric"></div>
+      </fieldset>
+
+      <h2>O que aconteceu</h2>
+      <fieldset>
+        <legend>O caso</legend>
+        <div class="campo"><label for="f-linha">Número da linha, com DDD</label><input type="tel" id="f-linha" data-campo="caso.linha" maxlength="20"></div>
+        <div class="campo" data-bloco="cobrancas"><label for="f-serv">Nome do serviço ou pacote cobrado, como aparece na fatura</label><input type="text" id="f-serv" data-campo="caso.servico_contestado" maxlength="120"></div>
+        <div class="campo"><label for="f-relato">Conte, com suas palavras, o que aconteceu</label><textarea id="f-relato" data-campo="caso.relato" rows="5" maxlength="3000"></textarea></div>
+        <label class="marcar"><input type="checkbox" id="f-continua" data-campo="caso.situacao_atual.cobranca_continua"><span>A cobrança continua vindo</span></label>
+        <label class="marcar"><input type="checkbox" id="f-suspensa" data-campo="caso.situacao_atual.linha_suspensa"><span>A linha está sem funcionar hoje</span></label>
+      </fieldset>
+
+      <fieldset data-bloco="negativacao">
+        <legend>A negativação</legend>
+        <div class="campo"><label for="f-nmot">Por que a dívida não existe?</label><select id="f-nmot" data-campo="negativacao.motivo_inexistencia"><option value="">Selecione</option><option value="nunca_contratou">Nunca contratei esse serviço</option><option value="debito_pago">Eu paguei essa dívida</option><option value="servico_cancelado">Eu já tinha cancelado o serviço</option><option value="outro">Outro motivo (explique no relato)</option></select></div>
+        <div class="campo"><label for="f-nvalor">Valor anotado no extrato (R$)</label><input type="number" id="f-nvalor" data-campo="negativacao.valor" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="campo"><label for="f-ndata">Data de inclusão que aparece no extrato</label><input type="date" id="f-ndata" data-campo="negativacao.data_inclusao"></div>
+        <div class="campo"><label for="f-norgao">Cadastro (SPC, Serasa ou outro)</label><input type="text" id="f-norgao" data-campo="negativacao.orgao" maxlength="40"></div>
+        <div class="campo"><label for="f-ncontrato">Número do contrato que aparece no extrato</label><input type="text" id="f-ncontrato" data-campo="negativacao.contrato" maxlength="40"></div>
+        <div class="campo"><label for="f-ndoc">Qual documento enviado é o extrato?</label><select id="f-ndoc" data-campo="negativacao.doc" class="sel-doc"></select></div>
+        <label class="marcar"><input type="checkbox" id="f-nativa" data-campo="negativacao.ativa"><span>A anotação continua ativa hoje</span></label>
+      </fieldset>
+
+      <fieldset data-bloco="cancelamento">
+        <legend>O pedido de cancelamento</legend>
+        <div class="campo"><label for="f-cdata">Data do pedido</label><input type="date" id="f-cdata" data-campo="cancelamento.data_pedido"></div>
+        <div class="campo"><label for="f-cprot">Número do protocolo</label><input type="text" id="f-cprot" data-campo="cancelamento.protocolo" maxlength="40"></div>
+        <div class="campo"><label for="f-ccanal">Como pediu (telefone, aplicativo, loja)</label><input type="text" id="f-ccanal" data-campo="cancelamento.canal" maxlength="40"></div>
+        <div class="campo"><label for="f-cdoc">Qual documento enviado prova o pedido?</label><select id="f-cdoc" data-campo="cancelamento.doc" class="sel-doc"></select></div>
+      </fieldset>
+
+      <fieldset data-bloco="portabilidade">
+        <legend>A portabilidade</legend>
+        <div class="campo"><label for="f-pdata">Data do pedido</label><input type="date" id="f-pdata" data-campo="portabilidade.data_pedido"></div>
+        <div class="campo"><label for="f-porig">Operadora de onde saiu</label><input type="text" id="f-porig" data-campo="portabilidade.operadora_origem" maxlength="40"></div>
+        <div class="campo"><label for="f-pdest">Operadora para onde foi</label><input type="text" id="f-pdest" data-campo="portabilidade.operadora_destino" maxlength="40"></div>
+        <div class="campo"><label for="f-pprob">O que deu errado?</label><select id="f-pprob" data-campo="portabilidade.problema"><option value="">Selecione</option><option value="linha_perdida">A linha parou de funcionar</option><option value="cobranca_dupla">As duas operadoras passaram a cobrar</option><option value="ambos">As duas coisas</option></select></div>
+        <div class="campo"><label for="f-pdoc">Qual documento enviado prova o pedido?</label><select id="f-pdoc" data-campo="portabilidade.doc" class="sel-doc"></select></div>
+      </fieldset>
+
+      <fieldset data-bloco="suspensao">
+        <legend>A suspensão da linha</legend>
+        <div class="campo"><label for="f-sdata">Data em que a linha foi suspensa</label><input type="date" id="f-sdata" data-campo="suspensao.data_inicio"></div>
+        <div class="campo"><label for="f-sfim">Data em que voltou a funcionar, se voltou</label><input type="date" id="f-sfim" data-campo="suspensao.data_fim"></div>
+        <div class="campo"><label for="f-smot">Motivo que a operadora informou</label><input type="text" id="f-smot" data-campo="suspensao.motivo_alegado" maxlength="200"></div>
+        <div class="campo"><label for="f-sdoc">Qual documento enviado prova a suspensão?</label><select id="f-sdoc" data-campo="suspensao.doc" class="sel-doc"></select></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cobranças contestadas</legend>
+        <p class="ajuda">Uma linha para cada fatura com cobrança indevida. Envie antes as faturas e os comprovantes, para poder apontá-los aqui.</p>
+        <div id="cobrancas"></div>
+        <button type="button" class="secundario" id="mais-cobranca">Adicionar cobrança</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Reclamações já feitas (opcional)</legend>
+        <div class="campo"><label for="f-tnum">Protocolo de atendimento na operadora</label><input type="text" id="f-tnum" data-campo="protocolo.numero" maxlength="40"></div>
+        <div class="campo"><label for="f-tdata">Data desse atendimento</label><input type="date" id="f-tdata" data-campo="protocolo.data"></div>
+        <div class="campo"><label for="f-tcanal">Canal (telefone, aplicativo, loja)</label><input type="text" id="f-tcanal" data-campo="protocolo.canal" maxlength="40"></div>
+        <div class="campo"><label for="f-tdoc">Documento enviado com o protocolo</label><select id="f-tdoc" data-campo="protocolo.doc" class="sel-doc"></select></div>
+        <div class="campo"><label for="f-gprot">Protocolo no consumidor.gov.br</label><input type="text" id="f-gprot" data-campo="gov.protocolo" maxlength="40"></div>
+        <div class="campo"><label for="f-gdata">Data do registro no consumidor.gov.br</label><input type="date" id="f-gdata" data-campo="gov.data_registro"></div>
+        <div class="campo"><label for="f-gsit">Situação da reclamação</label><select id="f-gsit" data-campo="gov.situacao"><option value="aguardando_resposta">Ainda sem resposta</option><option value="respondida_sem_solucao">A operadora respondeu, mas não resolveu</option><option value="resolvida">A operadora resolveu</option></select></div>
+        <div class="campo"><label for="f-gresp">Data da resposta, se houve</label><input type="date" id="f-gresp" data-campo="gov.data_resposta"></div>
+      </fieldset>
+
+      <p class="aviso-erro" id="erro-dados" role="alert" hidden></p>
+      <button type="submit">Salvar os dados</button>
+    </form>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="larga">
+    <img class="logo-rodape" src="img/logo-rg.png" width="290" height="230" alt="Rafael Guimarães Advocacia" loading="lazy">
+    <p>Rafael Rocha Guimarães · OAB/SC 61.237 · OAB/SP 557.762 · OAB/RS 144.476A</p>
+    <p>Rua Desembargador Pedro Silva, 350, Ed. Henery, 1º andar, Comerciário, Criciúma/SC</p>
+    <p>Conteúdo informativo. Não substitui a consulta com advogado. <a href="privacidade.html">Política de privacidade</a></p>
+  </div>
+</footer>
+
+<script type="module" src="area-cliente.mjs"></script>
+</body>
+</html>

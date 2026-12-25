@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<title>Enviar o seu caso | Rafael Guimarães Advocacia</title>
+<link rel="canonical" href="https://rafaelguimaraes.adv.br/telefonia/formulario.html">
+<meta name="description" content="Formulário para contar o que aconteceu com a operadora de telefonia.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="larga topo-linha">
+    <div>
+      <p class="marca"><a href="./"><img src="img/monograma-rg-claro.png" width="176" height="151" alt=""><span class="marca-nome">Rafael Guimarães <span>Advocacia</span></span></a></p>
+      <p class="oab">Rafael Rocha Guimarães · OAB/SC 61.237 · OAB/SP 557.762 · OAB/RS 144.476A</p>
+    </div>
+    <nav aria-label="Páginas">
+      <a href="formulario.html">Enviar meu caso</a>
+      <a href="area.html">Área do cliente</a>
+    </nav>
+  </div>
+</header>
+
+<main class="largura">
+  <section aria-labelledby="t-form" class="bloco-form">
+    <h1 id="t-form">Enviar o seu caso</h1>
+    <p>São poucas perguntas. Ao final, você já sabe qual é o próximo passo. O envio não cria, por si só, relação de advogado e cliente.</p>
+
+    <p id="carregando" role="status">Carregando o formulário.</p>
+    <p id="erro-carga" class="aviso-erro" role="alert" hidden>Não foi possível carregar o formulário. Atualize a página.</p>
+
+    <!-- Etapa 1: consentimento -->
+    <form id="etapa-consentimento" hidden novalidate>
+      <fieldset>
+        <legend>1. Uso dos seus dados</legend>
+        <p>Os dados informados aqui serão usados apenas para tratar do seu caso e para entrar em contato com você sobre ele. O responsável pelo tratamento é o advogado Rafael Rocha Guimarães (OAB/SC 61.237). Os dados não são vendidos nem cedidos, e você pode pedir a exclusão a qualquer momento. Os detalhes estão na <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
+        <label class="marcar">
+          <input type="checkbox" id="consentimento" required>
+          <span>Li e concordo com o uso dos meus dados para essa finalidade.</span>
+        </label>
+        <p class="erro-campo" id="erro-consentimento" hidden>Para continuar, é preciso concordar com o uso dos dados.</p>
+      </fieldset>
+      <button type="submit">Continuar</button>
+    </form>
+
+    <!-- Etapa 2: perguntas iniciais -->
+    <form id="etapa-perguntas" hidden novalidate>
+      <fieldset>
+        <legend>2. Sobre você e a operadora</legend>
+        <div class="campo">
+          <label for="uf">Em que estado você mora?</label>
+          <select id="uf" required></select>
+        </div>
+        <div class="campo">
+          <label for="operadora">Qual é a operadora?</label>
+          <select id="operadora" required></select>
+        </div>
+        <div class="campo" id="campo-operadora-outra" hidden>
+          <label for="operadora-outra">Nome da operadora</label>
+          <input type="text" id="operadora-outra" autocomplete="off" maxlength="80">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. O que aconteceu</legend>
+        <div class="opcoes" id="categorias" role="radiogroup" aria-label="Situação"></div>
+        <div class="campo">
+          <label for="data-fato">Quando o problema começou?</label>
+          <input type="date" id="data-fato" required>
+          <p class="ajuda">Se não lembrar o dia exato, informe uma data aproximada.</p>
+        </div>
+        <div id="campo-valores" hidden>
+          <div class="campo">
+            <label for="valor-pago">Quanto você já pagou dessas cobranças, no total? (R$)</label>
+            <input type="number" id="valor-pago" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <div class="campo">
+            <label for="valor-aberto">Quanto foi cobrado e você não pagou? (R$)</label>
+            <input type="number" id="valor-aberto" min="0" step="0.01" inputmode="decimal">
+            <p class="ajuda">Valores aproximados servem. Se não souber, deixe em branco.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Situação da dívida</legend>
+        <div class="campo">
+          <span class="rotulo" id="r-neg">A operadora colocou seu nome em cadastro de inadimplentes (SPC, Serasa ou outro) por causa disso?</span>
+          <div class="linha-opcoes" role="radiogroup" aria-labelledby="r-neg">
+            <label><input type="radio" name="negativado" value="sim" required> Sim</label>
+            <label><input type="radio" name="negativado" value="nao"> Não</label>
+          </div>
+        </div>
+        <div class="campo" id="campo-credor" hidden>
+          <label for="credor">Qual empresa aparece como credora no extrato?</label>
+          <input type="text" id="credor" autocomplete="off" maxlength="120">
+          <p class="ajuda">Copie o nome como está no extrato do SPC ou do Serasa.</p>
+        </div>
+        <div class="campo">
+          <span class="rotulo" id="r-cedido">A dívida foi vendida ou transferida para outra empresa? Isso acontece quando a cobrança ou a anotação passa a vir em nome de outra empresa, e não da operadora.</span>
+          <div class="linha-opcoes" role="radiogroup" aria-labelledby="r-cedido">
+            <label><input type="radio" name="cedido" value="nao" required> Não</label>
+            <label><input type="radio" name="cedido" value="sim"> Sim</label>
+            <label><input type="radio" name="cedido" value="nao_sei"> Não sei</label>
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rotulo" id="r-anteriores">Além dessa, você tem outra anotação em cadastro de inadimplentes?</span>
+          <div class="linha-opcoes" role="radiogroup" aria-labelledby="r-anteriores">
+            <label><input type="radio" name="anteriores" value="nao" required> Não</label>
+            <label><input type="radio" name="anteriores" value="sim_legitima"> Sim, de dívida que reconheço</label>
+            <label><input type="radio" name="anteriores" value="sim_contestada"> Sim, mas também não reconheço</label>
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rotulo" id="r-acao">Você já entrou com ação na Justiça sobre esse mesmo problema?</span>
+          <div class="linha-opcoes" role="radiogroup" aria-labelledby="r-acao">
+            <label><input type="radio" name="acao" value="nao" required> Não</label>
+            <label><input type="radio" name="acao" value="sim"> Sim</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="fora-da-tela" aria-hidden="true">
+        <label for="site">Não preencha este campo</label>
+        <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="aviso-erro" id="erro-perguntas" role="alert" hidden></p>
+      <button type="submit">Ver resultado</button>
+    </form>
+
+    <!-- Resultado: não atendido -->
+    <section id="resultado-recusa" class="resultado" aria-live="polite" hidden tabindex="-1">
+      <h3>Não vamos conseguir ajudar neste caso</h3>
+      <p id="texto-recusa"></p>
+      <button type="button" class="secundario" id="refazer">Corrigir as respostas</button>
+    </section>
+
+    <!-- Etapa 3: contato e documentos -->
+    <form id="etapa-contato" hidden novalidate tabindex="-1">
+      <div class="resultado positivo" aria-live="polite">
+        <h3>Próximo passo: os documentos</h3>
+        <p>Pelas respostas, o seu caso está entre as situações tratadas aqui. O próximo passo é enviar os documentos abaixo. A contratação, se for o caso, vem depois, por contrato escrito.</p>
+      </div>
+      <fieldset>
+        <legend>5. Documentos que serão pedidos</legend>
+        <ul id="lista-documentos"></ul>
+        <p class="ajuda">Não é preciso enviar nada agora. Você receberá as instruções de envio pelo contato informado abaixo.</p>
+      </fieldset>
+      <fieldset>
+        <legend>6. Contato</legend>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" autocomplete="email" required maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="telefone">Telefone com DDD</label>
+          <input type="tel" id="telefone" autocomplete="tel" required maxlength="20">
+        </div>
+        <div class="campo">
+          <label for="cidade">Cidade onde mora</label>
+          <input type="text" id="cidade" autocomplete="address-level2" required maxlength="80">
+        </div>
+      </fieldset>
+      <p class="aviso-erro" id="erro-contato" role="alert" hidden></p>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <section id="confirmacao" class="resultado positivo" aria-live="polite" hidden tabindex="-1">
+      <h3>Dados recebidos</h3>
+      <div id="bloco-link" hidden>
+        <p>O próximo passo é completar os dados e enviar os documentos na sua área do cliente. O link abaixo é só seu. Guarde, porque é por ele que você volta ao seu caso.</p>
+        <p><a class="botao" id="link-area" href="area.html">Abrir a minha área do cliente</a></p>
+        <p class="ajuda">Seu link: <span id="texto-link"></span></p>
+      </div>
+      <p id="sem-link" hidden>Você receberá, pelo contato informado, as instruções para o envio dos documentos.</p>
+      <p class="prototipo" id="aviso-teste" hidden>Versão de teste: nesta versão os dados não são enviados nem guardados.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="larga">
+    <img class="logo-rodape" src="img/logo-rg.png" width="290" height="230" alt="Rafael Guimarães Advocacia" loading="lazy">
+    <p>Rafael Rocha Guimarães · OAB/SC 61.237 · OAB/SP 557.762 · OAB/RS 144.476A</p>
+    <p>Rua Desembargador Pedro Silva, 350, Ed. Henery, 1º andar, Comerciário, Criciúma/SC</p>
+    <p>Conteúdo informativo. Não substitui a consulta com advogado. <a href="privacidade.html">Política de privacidade</a></p>
+  </div>
+</footer>
+
+<script type="module" src="formulario.mjs"></script>
+</body>
+</html>

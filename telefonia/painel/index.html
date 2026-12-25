@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel | Ações de telefonia</title>
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <div>
+      <p class="marca"><img src="img/monograma-rg-claro.png" width="176" height="151" alt=""><span class="marca-nome">Rafael Guimarães <span>Advocacia</span></span></p>
+      <p class="sub">Painel das ações de telefonia</p>
+    </div>
+    <div class="topo-acoes" id="topo-acoes" hidden>
+      <span id="usuario"></span>
+      <button type="button" class="claro" id="atualizar">Atualizar</button>
+      <button type="button" class="claro" id="sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p id="carregando" class="centro" role="status">Carregando.</p>
+  <p id="erro-geral" class="centro erro" role="alert" hidden></p>
+
+  <section id="tela-login" class="caixa-login" hidden>
+    <h1>Entrar</h1>
+    <form id="form-login" novalidate>
+      <label for="login-email">E-mail</label>
+      <input type="email" id="login-email" autocomplete="username" required>
+      <label for="login-senha">Senha</label>
+      <input type="password" id="login-senha" autocomplete="current-password" required>
+      <p class="erro" id="erro-login" role="alert" hidden></p>
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="nota"><a href="?demo=1">Ver o painel com casos fictícios</a>, sem entrar.</p>
+  </section>
+
+  <section id="tela-sem-acesso" class="caixa-login" hidden>
+    <h1>Sem acesso</h1>
+    <p>Este usuário não está autorizado a ver os casos.</p>
+    <button type="button" id="sair-2">Sair</button>
+  </section>
+
+  <div id="tela-painel" hidden>
+    <p id="faixa-demo" class="faixa" hidden>Demonstração com casos fictícios. Nada aqui é real e nada é gravado. <a href="./">Entrar no painel de verdade</a></p>
+
+    <section aria-labelledby="t-ind" class="bloco">
+      <h1 id="t-ind">Visão geral</h1>
+      <div class="indicadores" id="indicadores"></div>
+      <div class="motivos">
+        <h2>Motivos de recusa na entrada, últimos 30 dias</h2>
+        <ul id="motivos"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-kanban" class="bloco">
+      <h1 id="t-kanban">Casos por etapa</h1>
+      <div class="kanban" id="kanban" tabindex="0" aria-label="Quadro de casos por etapa. Role para o lado para ver todas as etapas."></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="detalhe" aria-labelledby="d-nome">
+  <div class="d-topo">
+    <h2 id="d-nome"></h2>
+    <button type="button" class="fechar" id="d-fechar" aria-label="Fechar">×</button>
+  </div>
+  <p class="d-sub" id="d-sub"></p>
+
+  <div class="d-grade">
+    <section>
+      <h3>Contato</h3>
+      <dl id="d-contato"></dl>
+      <h3>Respostas da entrada</h3>
+      <dl id="d-respostas"></dl>
+      <h3>Registro</h3>
+      <dl id="d-registro"></dl>
+      <h3>Triagem</h3>
+      <ul id="d-triagem" class="historico"></ul>
+      <h3>Documentos</h3>
+      <ul id="d-docs" class="historico"></ul>
+    </section>
+    <section>
+      <h3>Etapa</h3>
+      <form id="form-mover" class="linha">
+        <label for="d-etapa" class="so-leitor">Mover para a etapa</label>
+        <select id="d-etapa"></select>
+        <button type="submit">Mover</button>
+      </form>
+      <h3>Anotação</h3>
+      <form id="form-nota">
+        <label for="d-nota" class="so-leitor">Texto da anotação</label>
+        <textarea id="d-nota" rows="3" maxlength="2000"></textarea>
+        <button type="submit" class="secundario">Guardar anotação</button>
+      </form>
+      <p class="erro" id="d-erro" role="alert" hidden></p>
+      <h3>Histórico</h3>
+      <ul id="d-historico" class="historico"></ul>
+      <h3>Link do cliente</h3>
+      <p class="mini">Se o cliente perdeu o link da área dele, gere outro e envie. O link antigo deixa de funcionar.</p>
+      <button type="button" class="secundario" id="d-novo-link">Gerar novo link</button>
+      <div id="d-link-caixa" hidden>
+        <label for="d-link" class="so-leitor">Novo link do cliente</label>
+        <input type="text" id="d-link" readonly>
+        <button type="button" class="secundario" id="d-copiar">Copiar</button>
+      </div>
+      <h3>Apagar</h3>
+      <button type="button" class="perigo" id="d-apagar">Apagar este caso</button>
+      <div id="d-confirma" class="confirma" hidden>
+        <p>Isto apaga o caso, os documentos enviados e o histórico. Não há como desfazer.</p>
+        <button type="button" class="perigo" id="d-apagar-sim">Sim, apagar em definitivo</button>
+        <button type="button" class="secundario" id="d-apagar-nao">Cancelar</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script type="module" src="painel.mjs"></script>
+</body>
+</html>

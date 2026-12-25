@@ -1,0 +1,16 @@
+name: Manter o banco em uso
+on:
+  schedule:
+    - cron: '17 9 * * *'
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta com código inexistente
+        run: |
+          resposta=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 -X POST 'https://letwvmzhfdibnrqpqggf.supabase.co/functions/v1/area' -H 'Content-Type: application/json' -d '{"acao":"abrir","codigo":"0000000000000000000000000000000000000000000000000000000000000000"}')
+          echo "resposta: $resposta"
+          test "$resposta" = "404"

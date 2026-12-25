@@ -1,0 +1,28 @@
+{
+  "versao": "2026-12-21",
+  "operadoras": [
+    {
+      "id": "vivo",
+      "nome": "Vivo"
+    },
+    {
+      "id": "claro",
+      "nome": "Claro"
+    },
+    {
+      "id": "tim",
+      "nome": "TIM"
+    },
+    {
+      "id": "oi",
+      "nome": "Oi"
+    }
+  ],
+  "categorias": [
+    "servico_nao_contratado",
+    "cancelamento_ignorado",
+    "portabilidade_falha",
+    "suspensao_indevida",
+    "negativacao_indevida"
+  ]
+}
