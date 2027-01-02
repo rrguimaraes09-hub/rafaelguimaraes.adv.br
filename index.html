@@ -204,18 +204,5 @@
   </div>
 </footer>
 
-<script>
-// Quem chega por um anúncio traz ?origem=... no endereço. O marcador segue para o formulário,
-// que o grava junto com o caso. Não há cookie nem armazenamento no aparelho.
-(function () {
-  var origem = new URLSearchParams(location.search).get('origem');
-  if (!origem || !/^[\w.-]{1,40}$/.test(origem)) return;
-  document.querySelectorAll('a[href^="formulario.html"]').forEach(function (a) {
-    var u = new URL(a.getAttribute('href'), location.href);
-    u.searchParams.set('origem', origem);
-    a.setAttribute('href', 'formulario.html' + u.search);
-  });
-})();
-</script>
 </body>
 </html>
